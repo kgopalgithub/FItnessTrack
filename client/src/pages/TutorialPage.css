@@ -1,0 +1,82 @@
+/* General Container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Title Styling */
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Description Styling */
+.description {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff5733; /* Vibrant orange */
+  text-align: center;
+  margin-bottom: 20px;
+  background: #f0f0f0; /* Light gray background */
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Soft shadow */
+}
+
+/* ====== SCROLLABLE VIDEO SECTION ====== */
+/* Desktop: Horizontal Scroll */
+.video-scroll-container {
+  max-width: 100%;
+  overflow-x: auto; /* Enables horizontal scrolling */
+  white-space: nowrap; /* Prevents wrapping */
+  padding: 10px;
+  border: 2px solid #ccc; /* Adds a border for visibility */
+  border-radius: 10px;
+  scroll-snap-type: x mandatory;
+}
+
+/* Videos Side-by-Side (Laptop/Desktop) */
+.video-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+/* Video Styling */
+.video {
+  flex: 0 0 auto;
+  width: 400px;
+  height: 250px;
+  border: none;
+  scroll-snap-align: start;
+}
+
+/* ====== MOBILE RESPONSIVE ====== */
+@media (max-width: 768px) {
+  /* Mobile: Stack videos vertically with a vertical scrollbar */
+  .video-scroll-container {
+    overflow-y: auto; /* Enables vertical scrolling */
+    overflow-x: hidden; /* Disables horizontal scrolling */
+    max-height: 500px; /* Adjust height for scrolling */
+    white-space: normal;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scroll-snap-type: y mandatory;
+  }
+
+  .video-container {
+    flex-direction: column; /* Stack videos vertically */
+    gap: 10px;
+  }
+
+  .video {
+    width: 100%; /* Full width */
+    height: 220px; /* Adjust height */
+    max-width: 600px;
+    scroll-snap-align: start;
+  }
+}
